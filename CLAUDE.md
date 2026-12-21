@@ -4,19 +4,38 @@ Guidance for AI assistants working in this repository.
 
 ## Current state
 
-`gillrs/hello-world` is a starter/practice repository. It contains documentation only:
+`gillrs/hello-world` holds a .NET 10 C# console app: the basis for a menu-driven
+utility application.
 
 ```
 .
-├── README.md   # Project title and a short placeholder description
-└── CLAUDE.md   # This file
+├── UtilityApp.slnx
+├── src/UtilityApp/
+│   ├── Program.cs        # Registers the menu actions and starts the menu
+│   ├── Menu/             # IMenuAction and ConsoleMenu
+│   └── Actions/          # One class per utility
+├── README.md
+└── CLAUDE.md
 ```
 
-There is no application code, dependency manifest, build system, test suite,
-linter or CI configuration, and no technology stack has been chosen.
+There are no external NuGet packages, test project, linter or CI configuration.
 
-- Do not assume a language or framework. Ask before scaffolding one.
-- Do not report builds or tests as passing: there is nothing to run.
+## Commands
+
+Requires the .NET 10 SDK. Run from the repository root.
+
+```
+dotnet build
+dotnet run --project src/UtilityApp
+```
+
+## Adding a utility
+
+1. Add a class in `src/UtilityApp/Actions/` that implements `IMenuAction`.
+2. Register it in `Program.cs`; menu numbers follow the order of the array.
+
+Actions use the `TextReader` and `TextWriter` passed in (not `Console` directly)
+and pass the `CancellationToken` to async work so Ctrl+C returns to the menu.
 
 ## Development workflow
 
@@ -28,8 +47,9 @@ linter or CI configuration, and no technology stack has been chosen.
 
 ## Conventions
 
-No coding conventions are established yet. For commit messages, write a short
-summary line that says what changed, such as `Update README.md`.
+- Nullable reference types and implicit usings are on; warnings are errors.
+- File-scoped namespaces matching the folder path.
+- Commit messages: a short summary line that says what changed.
 
 ## Keeping this file current
 
